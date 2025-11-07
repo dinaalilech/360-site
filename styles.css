@@ -1,0 +1,171 @@
+:root{
+  --blue:#1E5F8D;
+  --teal:#00B3B3;
+  --light:#F5F5F5;
+  --ink:#111111;
+  --muted:#6B7280;
+  --radius:20px;
+  --shadow:0 10px 30px rgba(0,0,0,.10);
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  color:var(--ink);
+  background:#fafbfc;
+}
+
+.container{width:min(1200px, 90%); margin-inline:auto}
+
+.site-header{
+  position:sticky; top:0; z-index:50;
+  backdrop-filter: blur(8px);
+  background:rgba(255,255,255,.7);
+  border-bottom:1px solid rgba(30,95,141,.08);
+}
+
+.nav{display:flex; align-items:center; gap:24px; padding:12px 0}
+.brand{display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--ink)}
+.brand .brand-mark{display:grid; place-items:center; width:34px; height:34px; border-radius:999px; background:var(--light); color:var(--blue); font-weight:700}
+.brand small{color:var(--muted); font-size:.75rem; margin-left:6px}
+
+.nav-links{display:flex; gap:18px; margin-left:auto; margin-right:12px}
+.nav-links a{color:#1f2937; text-decoration:none; font-weight:500; padding:8px 10px; border-radius:10px}
+.nav-links a.active, .nav-links a:hover{background:var(--light); color:var(--blue)}
+
+.nav-actions{display:flex; gap:8px}
+.chip{border:0; background:var(--blue); color:#fff; padding:6px 10px; border-radius:999px; font-weight:600; cursor:pointer}
+.chip-outline{background:transparent; color:var(--blue); border:1px solid var(--blue)}
+.chip-light{background:#fff; color:var(--blue)}
+
+.hero{
+  position:relative; height:74vh; min-height:520px; display:flex; align-items:center; color:#fff; overflow:hidden;
+  border-bottom-left-radius: var(--radius); border-bottom-right-radius: var(--radius);
+  box-shadow:var(--shadow);
+}
+.hero-bg{
+  position:absolute; inset:0; background-image:linear-gradient(to bottom, rgba(10,20,30,.25), rgba(10,20,30,.55)), url('https://images.unsplash.com/photo-1505764706515-aa95265c5abc?q=80&w=1920&auto=format&fit=crop');
+  background-size:cover; background-position:center;
+  transform: translateY(0);
+  will-change: transform;
+}
+.hero-content{position:relative; z-index:1; text-align:center}
+.kicker{letter-spacing:.25em; text-transform:uppercase; font-weight:700; opacity:.9}
+.display{font-family:'Cormorant Garamond', serif; font-size:clamp(36px,6vw,72px); margin:.1em 0 .1em}
+.display-ar{font-family:'Cormorant Garamond', serif; font-size:clamp(22px,3vw,36px); margin:.1em 0}
+.sub{opacity:.95; margin:.5rem auto 1.25rem; max-width:580px}
+.hero-actions{display:flex; gap:12px; justify-content:center}
+.btn{display:inline-flex; align-items:center; gap:8px; text-decoration:none; cursor:pointer; border-radius:999px; padding:12px 18px; font-weight:700; box-shadow:var(--shadow)}
+.btn-primary{background:var(--teal); color:#fff}
+.btn-ghost{background:rgba(255,255,255,.2); color:#fff; border:1px solid rgba(255,255,255,.6)}
+.btn:hover{transform:translateY(-1px)}
+.presented{opacity:.8; margin-top:12px; font-size:.9rem}
+
+.scroll-indicator{position:absolute; left:50%; bottom:14px; transform:translateX(-50%); width:26px; height:44px; border:2px solid #fff; border-radius:18px; opacity:.75}
+.scroll-indicator span{position:absolute; top:6px; left:50%; transform:translateX(-50%); width:6px; height:6px; border-radius:50%; background:#fff; animation:scroll 1.8s infinite}
+@keyframes scroll{0%{transform:translate(-50%,0); opacity:1} 100%{transform:translate(-50%,18px); opacity:0}}
+
+.section{padding:64px 0}
+.h-section{
+  font-family:'Cormorant Garamond', serif;
+  font-size:clamp(26px,4vw,40px);
+  color:var(--blue);
+  text-align:center;
+  letter-spacing:.02em
+}
+.lead{color:#374151; margin:8px auto 28px; max-width:720px}
+.center{text-align:center}
+
+.grid-cards{
+  display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:22px;
+}
+.card{
+  background:#fff; border-radius:18px; padding:22px; box-shadow:var(--shadow); transition:transform .25s ease, box-shadow .25s ease;
+}
+.icon-card{text-align:center; padding:26px}
+.icon-wrap{display:grid; place-items:center; width:56px; height:56px; border-radius:14px; background:var(--light); color:var(--blue); margin:0 auto 10px; font-size:26px}
+.card:hover{transform:translateY(-4px); box-shadow:0 16px 40px rgba(0,0,0,.12)}
+.link{display:inline-block; margin-top:8px; color:var(--blue); font-weight:600; text-decoration:none}
+
+.feature-card{
+  display:grid; grid-template-columns: 1fr; gap:18px;
+}
+.feature-image{position:relative; border-radius:18px; overflow:hidden; box-shadow:var(--shadow)}
+.feature-image img{width:100%; height:420px; object-fit:cover; display:block; transition:transform .6s cubic-bezier(.2,.6,.2,1)}
+.feature-image:hover img{transform:scale(1.04)}
+.chip.action{position:absolute; right:14px; bottom:14px}
+.chip.action-right{background:#fff; color:#111; font-weight:600}
+.corner{position:absolute; left:14px; top:14px}
+
+.feature-meta{background:#fff; border-radius:18px; padding:18px; box-shadow:var(--shadow)}
+.meta-cols{display:grid; grid-template-columns:repeat(3,1fr); gap:12px}
+.muted{color:var(--muted); font-size:.95rem}
+.feature-actions{display:flex; gap:10px; margin-top:14px}
+
+.grid-events{display:grid; grid-template-columns:repeat(3, 1fr); gap:20px}
+.event-card .event-meta{display:flex; align-items:center; justify-content:space-between; gap:10px; color:var(--muted); margin-bottom:6px}
+.badge{background:#FFEFE3; color:#8B5E34; padding:4px 8px; border-radius:999px; font-weight:700; font-size:.8rem}
+.badge-blue{background:#E9F3FF; color:#1E5F8D}
+
+.site-footer{background:linear-gradient(180deg, #0f2d49, #182f4a); color:#fff; margin-top:40px; padding-top:40px}
+.footer-grid{display:grid; grid-template-columns:2fr 1fr 1fr 2fr; gap:24px}
+.footer-grid h5{margin:0 0 10px; letter-spacing:.04em}
+.list{list-style:none; padding:0; margin:0; display:grid; gap:8px}
+.list a{color:#cfe7ff; text-decoration:none}
+.footer-bottom{display:flex; padding:14px 0 24px; align-items:center; justify-content:space-between; border-top:1px solid rgba(255,255,255,.1); margin-top:18px}
+.footer-links{display:flex; gap:16px}
+.footer-links a{color:#cfe7ff; text-decoration:none}
+
+.section-tag{display:inline-flex; align-items:center; gap:6px; padding:6px 10px; border-radius:999px; background:#FFF6E6; color:#8B5E34; font-weight:700; font-size:.8rem}
+
+.reveal{opacity:0; transform:translateY(18px); transition:opacity .6s ease, transform .6s ease}
+.reveal.in{opacity:1; transform:translateY(0)}
+
+@media (max-width: 1024px){
+  .grid-cards{grid-template-columns:repeat(2,1fr)}
+  .meta-cols{grid-template-columns:1fr}
+  .grid-events{grid-template-columns:1fr}
+  .hero{height:66vh}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width: 640px){
+  .nav-links{display:none}
+  .section{padding:42px 0}
+  .grid-cards{grid-template-columns:1fr}
+  .feature-image img{height:300px}
+  .footer-grid{grid-template-columns:1fr}
+}
+
+
+/* === Interactive Map in Feature Section === */
+.feature-map-wrap{position:relative; border-radius:18px; overflow:hidden; box-shadow:var(--shadow);}
+.feature-map{width:100%; height:500px; background:#e8eef5; transform:scale(.96); opacity:0; transition:transform .8s cubic-bezier(.2,.6,.2,1), opacity .8s ease;}
+.feature-map.in{transform:scale(1); opacity:1}
+
+/* Street View state */
+.streetview-active .feature-map{filter:none}
+.close-sv{
+  position:absolute; right:14px; top:14px; display:none; z-index:5;
+}
+.streetview-active .close-sv{display:inline-flex}
+
+/* Nice overlay hint when switching */
+.sv-fade{position:absolute; inset:0; background:radial-gradient(120% 120% at 50% 50%, rgba(0,179,179,.15), rgba(0,179,179,0) 60%); opacity:0; pointer-events:none; transition:opacity .6s ease;}
+.streetview-active .sv-fade{opacity:1; animation:svPulse 1.2s ease forwards}
+@keyframes svPulse{0%{opacity:.35}100%{opacity:0}}
+
+/* === Interactive Map Area (replaces feature image) === */
+.map-wrap{position:relative; border-radius:18px; overflow:hidden; box-shadow:var(--shadow);}
+#map{width:100%; height:460px;}
+.pano{
+  position:absolute; inset:0; background:#000; 
+  opacity:0; pointer-events:none; transform:scale(1.005);
+  transition: opacity .45s ease, transform .45s ease;
+}
+.pano-visible{opacity:1; pointer-events:auto; transform:scale(1);}
+.btn-close{position:absolute; top:12px; right:12px; border:1px solid rgba(255,255,255,.6)}
+/* zoom-in when section enters viewport */
+.map-zoom-in{animation:mapZoom .8s ease forwards}
+@keyframes mapZoom{from{transform:scale(0.99); filter:saturate(.9)} to{transform:scale(1); filter:saturate(1)}}

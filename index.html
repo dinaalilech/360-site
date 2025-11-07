@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tanger 360° — Chambre de Commerce</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;600;700&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+</head>
+<body>
+  <!-- Header / Navbar -->
+  <header class="site-header">
+    <div class="container nav">
+      <a href="#" class="brand"><span class="brand-mark">T</span><span>TANGER 360°</span><small>Chambre de Commerce</small></a>
+      <nav class="nav-links">
+        <a href="#" class="active">Accueil</a>
+        <a href="#explorer">Explorer 360°</a>
+        <a href="#culture">Culture & Nature</a>
+        <a href="#voix">Voix & Institution</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="chip">AR</button>
+        <button class="chip chip-outline">FR</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="hero" aria-label="Tanger panorama">
+    <div class="hero-bg" data-parallax></div>
+    <div class="container hero-content">
+      <p class="kicker">TWO SEAS, ONE LIGHT</p>
+      <h1 class="display">TANGER 360°</h1>
+      <h2 class="display-ar">٣٦٠° طنجة — نور واحد، بحران</h2>
+      <p class="sub">Discover Tangier as if you were there</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#explorer">▶ Start the 360° Tour</a>
+        <a class="btn btn-ghost" href="#journey">Explore the City</a>
+      </div>
+      <div class="presented">Presented by the Chambre de Commerce de Tanger</div>
+      <div class="scroll-indicator" aria-hidden="true">
+        <span></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Begin your journey -->
+  <section class="section" id="journey">
+    <div class="container">
+      <h3 class="h-section reveal">BEGIN YOUR JOURNEY</h3>
+      <p class="lead center reveal">Choose your path through Tangier's rich tapestry of culture, nature, and heritage</p>
+
+      <div class="grid-cards">
+        <article class="card icon-card reveal">
+          <div class="icon-wrap"><span class="icon">🧭</span></div>
+          <h4>EXPLORER 360°</h4>
+          <p>Immersive virtual tour of Tangier’s iconic locations</p>
+          <a class="link" href="#explorer">Explorer 360° →</a>
+        </article>
+
+        <article class="card icon-card reveal">
+          <div class="icon-wrap"><span class="icon">🏛️</span></div>
+          <h4>CULTURE & HISTOIRE</h4>
+          <p>Writers, artists, and heritage landmarks</p>
+          <a class="link" href="#culture">Découvrir →</a>
+        </article>
+
+        <article class="card icon-card reveal">
+          <div class="icon-wrap"><span class="icon">⛰️</span></div>
+          <h4>NATURE & HORIZONS</h4>
+          <p>Beaches, cliffs, and natural wonders</p>
+          <a class="link" href="#nature">Voir la nature →</a>
+        </article>
+
+        <article class="card icon-card reveal">
+          <div class="icon-wrap"><span class="icon">🗣️</span></div>
+          <h4>VOIX DE TANGER</h4>
+          <p>Stories from the people who call Tangier home</p>
+          <a class="link" href="#voix">Écouter →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured panorama -->
+  <section class="section" id="explorer">
+    <div class="container">
+      <h3 class="h-section reveal">STEP INTO TANGIER’S HORIZONS</h3>
+      <p class="lead center reveal">Experience the city’s most iconic locations through immersive 360° panoramas</p>
+
+      
+      <div class="feature-card reveal" id="feature-map-card">
+        <div class="map-wrap" id="mapWrap">
+          <div id="map"></div>
+          <div id="pano" aria-label="Vue 360°" class="pano">
+            <button class="btn btn-ghost btn-close" id="closePano" aria-label="Fermer 360°">✕ Fermer</button>
+          </div>
+        </div>
+        <div class="feature-meta">
+          <div class="meta-cols">
+            <div>
+              <h5>KASBAH MUSEUM</h5>
+              <p class="muted">Historic fortress overlooking the Mediterranean</p>
+            </div>
+            <div>
+              <h5>متحف القصبة</h5>
+              <p class="muted">قلعة تاريخية تطل على البحر الأبيض المتوسط</p>
+            </div>
+            <div>
+              <h5>MUSÉE DE LA KASBAH</h5>
+              <p class="muted">Forteresse historique surplombant la Méditerranée</p>
+            </div>
+          </div>
+          <div class="feature-actions">
+            <a class="btn btn-primary" href="#">Explore More Locations</a>
+          </div>
+        </div>
+      </div>
+
+          </div>
+          <div class="feature-actions">
+            <a class="btn btn-primary" href="#">Explore More Locations</a>
+            <button class="btn btn-ghost" id="openPano">Open 360° Panel</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Events -->
+  <section class="section" id="events">
+    <div class="container">
+      <div class="section-tag">Chambre de Commerce de Tanger</div>
+      <h3 class="h-section reveal">EVENTS & INITIATIVES</h3>
+      <p class="lead center reveal">From the Chamber — Upcoming activities and institutional news</p>
+
+      <div class="grid-events">
+        <article class="card event-card reveal">
+          <div class="event-meta"><span>15 Janvier 2025</span><span class="badge">Forum</span></div>
+          <h4>FORUM INTERNATIONAL DU TOURISME DURABLE</h4>
+          <p>Rencontre des acteurs du tourisme pour discuter des stratégies durables et des innovations technologiques, incluant la présentation de Tanger 360°.</p>
+        </article>
+
+        <article class="card event-card reveal">
+          <div class="event-meta"><span>28 Janvier 2025</span><span class="badge badge-blue">Événement</span></div>
+          <h4>LANCEMENT DE LA PLATEFORME DIGITALE</h4>
+          <p>Inauguration officielle de Tanger 360° en présence des autorités locales et des partenaires institutionnels.</p>
+        </article>
+
+        <article class="card event-card reveal">
+          <div class="event-meta"><span>10 Février 2025</span><span class="badge">Formation</span></div>
+          <h4>FORMATION: MARKETING DIGITAL TOURISTIQUE</h4>
+          <p>Atelier pratique destiné aux professionnels du tourisme sur l’utilisation des outils numériques et des visites virtuelles.</p>
+        </article>
+      </div>
+
+      <div class="center">
+        <a class="btn btn-ghost" href="#">View All Chamber Events →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h5>TANGER 360°</h5>
+        <p class="muted">Two Seas, One Light — Discover Tangier as if you were there.</p>
+      </div>
+      <div>
+        <h5>EXPLORER</h5>
+        <ul class="list">
+          <li><a href="#explorer">Visite 360°</a></li>
+          <li><a href="#culture">Culture & Nature</a></li>
+          <li><a href="#voix">Voix de Tanger</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>CHAMBRE</h5>
+        <ul class="list">
+          <li><a href="#events">Événements</a></li>
+          <li><a href="#">Presse</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>CONTACT</h5>
+        <p class="muted">
+          Chambre de Commerce de Tanger<br/>
+          Angle Av. Youssef Ben Tachfine<br/>
+          90000 Tanger, Maroc<br/><br/>
+          contact@tanger360.ma<br/>
+          +212 539 931 563
+        </p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© 2025 Tanger 360° — Chambre de Commerce de Tanger. Tous droits réservés.</p>
+      <div class="footer-links">
+        <a href="#">Mentions légales</a>
+        <a href="#">Confidentialité</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="script.js" defer></script>
+  <script src="script-maps.js" defer></script>
+</body>
+</html>
